@@ -795,7 +795,7 @@
   <nav id="navbar" role="navigation" aria-label="Navegación principal">
     <div class="nav-inner">
       <a href="#" class="nav-logo" aria-label="Conversa inicio">Conver<span>sa</span></a>
-      <a href="#cta" class="nav-cta">Quiero entrar</a>
+      <a href="https://conversa-app-blush.vercel.app/auth" class="nav-cta">Quiero entrar</a>
     </div>
   </nav>
 
@@ -823,7 +823,7 @@
     </p>
 
     <div class="hero-actions">
-      <a href="#cta" class="btn-primary">Unirme a un Speakeasy</a>
+      <a href="https://conversa-app-blush.vercel.app/auth" class="btn-primary">Unirme a un Speakeasy</a>
       <a href="#how" class="btn-ghost">¿Cómo funciona?</a>
     </div>
 
@@ -1211,17 +1211,13 @@
     <div class="container" style="position:relative;z-index:1;">
       <span class="section-label reveal" style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.8);">Empezá hoy</span>
       <h2 class="section-title reveal" id="cta-title">El próximo Speakeasy<br/>tiene un lugar para vos.</h2>
-      <p class="section-sub reveal">Dejanos tu mail y te avisamos del primer grupo que haga match con tus intereses. Sin spam, sin compromiso.</p>
+      <p class="section-sub reveal">Creá tu cuenta gratis y elegí el Speakeasy que más te llame. Sin formularios, sin listas de espera.</p>
 
       <div class="cta-box reveal">
-        <h3>Quiero entrar a Conversa</h3>
-        <p>Te escribimos cuando haya un Speakeasy con tu tema favorito. Solo necesitamos tu mail.</p>
-        <form class="input-group" aria-label="Formulario de registro" onsubmit="handleSubmit(event)">
-          <label for="email-input" class="sr-only">Tu email</label>
-          <input type="email" id="email-input" placeholder="tu@email.com" required autocomplete="email" aria-required="true" />
-          <button type="submit" class="btn-cta">Anotarme</button>
-        </form>
-        <p class="cta-disclaimer" id="form-feedback" aria-live="polite">Sin spam. Cancelás cuando quieras.</p>
+        <h3>Empezá hoy mismo</h3>
+        <p>Creá tu perfil, elegí un tema y unite a un grupo de 4 personas. El próximo Speakeasy puede ser el tuyo.</p>
+        <a href="https://conversa-app-blush.vercel.app/auth" class="btn-cta" style="display:inline-block;text-decoration:none;text-align:center;">Crear mi cuenta gratis</a>
+        <p class="cta-disclaimer">Sin tarjeta de crédito. Cancelás cuando quieras.</p>
       </div>
     </div>
   </section>
@@ -1264,19 +1260,6 @@
     reveals.forEach(el => observer.observe(el));
 
     // Form submit
-    function handleSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('email-input');
-      const feedback = document.getElementById('form-feedback');
-      const btn = e.target.querySelector('button');
-
-      btn.textContent = '¡Listo!';
-      btn.style.background = 'linear-gradient(135deg, #06D6A0, #04b583)';
-      input.value = '';
-      input.disabled = true;
-      feedback.textContent = '✓ Te avisamos cuando haya un Speakeasy para vos.';
-      feedback.style.color = '#06D6A0';
-    }
   </script>
 
 </body>
