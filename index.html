@@ -51,7 +51,7 @@
     }
 
     /* ─── NAV ─── */
-    nav {
+    nav#navbar {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
@@ -59,7 +59,7 @@
       border-bottom: 1px solid transparent;
       transition: background .3s, box-shadow .3s, border-color .3s;
     }
-    nav.scrolled {
+    nav#navbar.scrolled {
       background: rgba(255,251,245,.97);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -101,6 +101,47 @@
     }
     .nav-cta:hover { background: #6d4aab; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(132,94,194,.4); }
     .nav-cta:active { transform: translateY(0); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      font-family: 'Nunito', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 50px;
+      transition: color .15s, background .15s;
+    }
+    .nav-links a:hover { color: var(--purple); background: rgba(132,94,194,.08); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: all .2s;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: none; }
+      .nav-cta { padding: 8px 16px; font-size: .82rem; }
+    }
 
     /* ─── HERO ─── */
     #hero {
@@ -795,7 +836,19 @@
   <nav id="navbar" role="navigation" aria-label="Navegación principal">
     <div class="nav-inner">
       <a href="#" class="nav-logo" aria-label="Conversa inicio">Conver<span>sa</span></a>
-      <a href="https://conversa-app-blush.vercel.app/auth" class="nav-cta">Quiero entrar</a>
+
+      <div class="nav-links">
+        <a href="#how">Cómo funciona</a>
+        <a href="#themes">Temas</a>
+        <a href="#testimonials">Testimonios</a>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="nav-hamburger" aria-label="Abrir menú" onclick="toggleMobileNav()">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="https://conversa-app-blush.vercel.app/auth" class="nav-cta">Quiero entrar</a>
+      </div>
     </div>
   </nav>
 
@@ -1246,6 +1299,15 @@
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 20);
     }, { passive: true });
+
+    // Mobile nav toggle
+    function toggleMobileNav() {
+      navbar.classList.toggle('nav-mobile-open');
+    }
+    // Close on link click
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => navbar.classList.remove('nav-mobile-open'));
+    });
 
     // Reveal on scroll
     const reveals = document.querySelectorAll('.reveal');
